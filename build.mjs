@@ -44,11 +44,17 @@ const pad = (n) => String(n).padStart(2, "0");
 
 /* ---------- 读取内容 ---------- */
 
-const site = JSON.parse(readFileSync(join(CONTENT, "site.json"), "utf8").replace(/^\uFEFF/, ""));
+const siteFile = join(CONTENT, "site.json");
+const site = existsSync(siteFile)
+  ? JSON.parse(readFileSync(siteFile, "utf8").replace(/^\uFEFF/, ""))
+  : {};
+site.site_name = site.site_name || "我的博客";
+site.site_url = site.site_url || "https://example.com/";
 if (!/\/$/.test(site.site_url)) site.site_url += "/";
 
 const postDir = join(CONTENT, "posts");
-const posts = readdirSync(postDir)
+const postFiles = existsSync(postDir) ? readdirSync(postDir) : [];
+const posts = postFiles
   .filter((f) => /\.md$/i.test(f) && !f.startsWith("_"))
   .map((f) => {
     const raw = readFileSync(join(postDir, f), "utf8");
@@ -122,6 +128,12 @@ rmSync(OUT, { recursive: true, force: true });
     groups.get(y).push(p);
   }
   let html = "";
+  if (published.length === 0) {
+    html = `
+      <section class="year-group">
+        <p class="empty">还没有文章。<a href="admin/" style="color:var(--accent);border-bottom:1px solid currentColor">登录后台</a>，写下第一篇吧。</p>
+      </section>`;
+  }
   for (const [y, list] of [...groups.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1))) {
     const items = list
       .map(
@@ -181,15 +193,22 @@ rmSync(OUT, { recursive: true, force: true });
 
 /* 关于页 */
 {
-  const raw = readFileSync(join(CONTENT, "about.md"), "utf8");
-  const { data, body } = parseFrontmatter(raw);
+  const aboutFile = join(CONTENT, "about.md");
+  let title = "关于";
+  let body = "";
+  if (existsSync(aboutFile)) {
+    const raw = readFileSync(aboutFile, "utf8");
+    const parsed = parseFrontmatter(raw);
+    title = parsed.data.title || title;
+    body = parsed.body;
+  }
   write(
     "about.html",
     apply(tplPage, {
       ...common,
       NAV: "active",
-      TITLE: esc(data.title || "关于"),
-      CONTENT: renderMarkdown(body)
+      TITLE: esc(title),
+      CONTENT: body ? renderMarkdown(body) : "<p>这里还什么都没有。</p>"
     })
   );
 }
