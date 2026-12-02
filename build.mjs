@@ -112,6 +112,7 @@ const common = {
   SITE_NAME: esc(site.site_name),
   TAGLINE: esc(site.tagline),
   PAGE_DESC: esc(site.description || site.tagline),
+  AUTHOR_SUFFIX: site.author ? " · " + esc(site.author) : "",
   YEAR: year
 };
 
