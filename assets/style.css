@@ -3,6 +3,7 @@
    ============================================================ */
 
 :root {
+  color-scheme: light dark;
   --bg: #fcfcfb;
   --ink: #1c1c1b;
   --muted: #86857f;
@@ -24,6 +25,7 @@
 }
 
 html[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #131312;
   --ink: #d8d7d4;
   --muted: #8f8e89;
@@ -320,6 +322,17 @@ main.wrap { padding-bottom: 24px; }
   font-size: 13px;
 }
 .prose img {
+  max-width: 100%;
+  border-radius: 6px;
+  margin: 1.2em auto;
+}
+.prose audio {
+  display: block;
+  width: 100%;
+  margin: 1.2em 0;
+}
+.prose video {
+  display: block;
   max-width: 100%;
   border-radius: 6px;
   margin: 1.2em auto;
