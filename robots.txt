@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://li114-514.github.io/blog/sitemap.xml

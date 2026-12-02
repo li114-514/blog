@@ -1,0 +1,66 @@
+# Sveltia CMS 配置（与 Decap CMS 格式兼容）
+# ⚠️ 首次使用请把下面的 USERNAME / blog 改成你自己的 GitHub 用户名和仓库名
+
+backend:
+  name: github
+  repo: li114-514/blog
+  branch: main
+
+media_folder: "assets/media"
+public_folder: "/assets/media"
+
+site_url: https://li114-514.github.io/blog/
+display_url: https://li114-514.github.io/blog/
+
+locale: "zh_Hans"
+
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    folder: content/posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{date}} · {{title}}"
+    sortable_fields:
+      - date
+      - title
+    fields:
+      - { label: 标题, name: title, widget: string }
+      - label: 日期
+        name: date
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: false
+        format: "YYYY-MM-DD"
+        default: "{{now}}"
+      - { label: 摘要, name: excerpt, widget: text, required: false, hint: "显示在首页列表里，留空则自动取正文开头" }
+      - { label: 标签, name: tags, widget: list, required: false, default: [] }
+      - { label: 草稿, name: draft, widget: boolean, default: true, hint: "草稿不会出现在网站和 RSS 中，取消勾选即发布" }
+      - { label: 正文, name: body, widget: markdown }
+
+  - name: pages
+    label: 页面
+    files:
+      - file: content/about.md
+        label: 关于页
+        name: about
+        fields:
+          - { label: 标题, name: title, widget: string }
+          - { label: 正文, name: body, widget: markdown }
+
+  - name: settings
+    label: 站点设置
+    editor:
+      preview: false
+    files:
+      - file: content/site.json
+        label: 站点设置
+        name: settings
+        format: json
+        fields:
+          - { label: 站点名称, name: site_name, widget: string }
+          - { label: 作者, name: author, widget: string }
+          - { label: 一句话简介, name: tagline, widget: string }
+          - { label: 站点网址, name: site_url, widget: string, hint: "格式：https://用户名.github.io/仓库名/（注意结尾的斜杠）" }
+          - { label: 站点描述, name: description, widget: text }
