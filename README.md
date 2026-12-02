@@ -1,5 +1,7 @@
 # 白屿小站 · 简约个人博客
 
+> 已部署上线：**https://li114-514.github.io/blog/** ｜ 管理后台：**https://li114-514.github.io/blog/admin/**
+
 一个**零依赖、零构建工具链**的极简博客：内容全是 Markdown 文件，浏览器后台编辑发布，GitHub Actions 自动构建，GitHub Pages 托管——全部免费，无服务器、无数据库。
 
 ```
