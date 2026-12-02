@@ -7,7 +7,7 @@ backend:
   branch: main
 
 media_folder: "assets/media"
-public_folder: "/assets/media"
+public_folder: "/blog/assets/media"
 
 site_url: https://li114-514.github.io/blog/
 display_url: https://li114-514.github.io/blog/

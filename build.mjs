@@ -42,6 +42,11 @@ const apply = (tpl, map) => {
 
 const pad = (n) => String(n).padStart(2, "0");
 
+/* 把内容里的根相对资源路径补上站点前缀（/assets/... → /blog/assets/...），
+   已带前缀的（如 /blog/assets/...）不受影响，保证幂等 */
+const fixPaths = (html) =>
+  PREFIX ? html.replace(/(src|href)="\/(assets|media)\//g, `$1="${PREFIX}/$2/`) : html;
+
 /* ---------- 读取内容 ---------- */
 
 const siteFile = join(CONTENT, "site.json");
@@ -51,6 +56,9 @@ const site = existsSync(siteFile)
 site.site_name = site.site_name || "我的博客";
 site.site_url = site.site_url || "https://example.com/";
 if (!/\/$/.test(site.site_url)) site.site_url += "/";
+
+/* 站点子路径前缀（如 /blog），用于修正内容里的根相对资源路径 */
+const PREFIX = new URL(site.site_url).pathname.replace(/\/+$/, "");
 
 const postDir = join(CONTENT, "posts");
 const postFiles = existsSync(postDir) ? readdirSync(postDir) : [];
@@ -81,7 +89,7 @@ const posts = postFiles
       tags,
       excerpt,
       draft: data.draft === true || String(data.draft).toLowerCase() === "true",
-      html: renderMarkdown(body)
+      html: fixPaths(renderMarkdown(body))
     };
   })
   .sort((a, b) => (a.date < b.date ? 1 : (a.date > b.date ? -1 : a.title.localeCompare(b.title, "zh"))));
@@ -209,7 +217,7 @@ rmSync(OUT, { recursive: true, force: true });
       ...common,
       NAV: "active",
       TITLE: esc(title),
-      CONTENT: body ? renderMarkdown(body) : "<p>这里还什么都没有。</p>"
+      CONTENT: body ? fixPaths(renderMarkdown(body)) : "<p>这里还什么都没有。</p>"
     })
   );
 }
