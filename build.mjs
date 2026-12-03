@@ -242,6 +242,11 @@ cpSync(join(ROOT, "assets"), join(OUT, "assets"), { recursive: true });
 cpSync(join(ROOT, "admin"), join(OUT, "admin"), { recursive: true });
 copyFileIfExists("robots.txt");
 
+/* 根目录的站点验证文件（如搜索引擎站长验证的 *.txt） */
+readdirSync(ROOT)
+  .filter((f) => /\.txt$/i.test(f) && f.toLowerCase() !== "robots.txt")
+  .forEach((f) => copyFileIfExists(f));
+
 /* 前端数据（供搜索等使用） */
 write(
   "assets/posts-data.js",
